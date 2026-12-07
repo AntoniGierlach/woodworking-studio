@@ -30,7 +30,7 @@ export async function GET(
     return new NextResponse(new Uint8Array(bytes), {
       headers: {
         "Content-Type": media.mime_type,
-        "Cache-Control": "public, max-age=3600, stale-while-revalidate=86400",
+        "Cache-Control": "public, max-age=2592000, immutable",
         "X-Content-Type-Options": "nosniff",
       },
     });

@@ -13,6 +13,8 @@ import ProjectImageViewer from "./project-image-viewer";
 import JsonLd from "../../json-ld";
 import {
   NOINDEX_METADATA,
+  SITE_URL,
+  absoluteUrl,
   breadcrumbJsonLd,
   buildPageMetadata,
   truncateDescription,
@@ -120,6 +122,22 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
             path: `/realizacje/${encodeURIComponent(project.slug)}`,
           },
         ])}
+      />
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "CreativeWork",
+          name: project.title,
+          url: absoluteUrl(`/realizacje/${encodeURIComponent(project.slug)}`),
+          description: truncateDescription(
+            project.short_description?.trim() || project.description?.trim() || project.title,
+          ),
+          creator: { "@id": `${SITE_URL}/#business` },
+          image: [
+            ...(project.cover_image ? [assetId(project.cover_image)] : []),
+            ...(project.project_images ?? []).map((image) => assetId(image.file)),
+          ].map((id) => absoluteUrl(getContentAssetUrl(id))),
+        }}
       />
       <article aria-labelledby="project-title" className="inner-page">
         <div className="inner-page-heading page-width">

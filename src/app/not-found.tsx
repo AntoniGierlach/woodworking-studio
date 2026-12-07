@@ -1,5 +1,8 @@
 import Link from "next/link";
+import { NOINDEX_METADATA } from "@/lib/seo";
 import { SiteLayout } from "./site-chrome";
+
+export const metadata = NOINDEX_METADATA;
 
 export default function NotFound() {
   return (
