@@ -1166,6 +1166,10 @@ h2 em,
   scrollbar-width: none;
 }
 
+.wood-carousel-moving .wood-carousel-viewport {
+  touch-action: pan-y;
+}
+
 .wood-carousel-viewport::-webkit-scrollbar {
   display: none;
 }
