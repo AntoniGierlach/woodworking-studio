@@ -6,6 +6,11 @@ import WoodCard, { type WoodCardData } from "./wood-card";
 
 type Wood = WoodCardData & { id: string };
 
+export function wrapCarouselScrollPosition(scrollLeft: number, cycleWidth: number): number {
+  if (cycleWidth <= 0) return scrollLeft;
+  return ((scrollLeft % cycleWidth) + cycleWidth) % cycleWidth;
+}
+
 export default function WoodCarousel({ woods }: { woods: Wood[] }) {
   const [paused, setPaused] = useState(false);
   const [dragging, setDragging] = useState(false);
@@ -41,6 +46,14 @@ export default function WoodCarousel({ woods }: { woods: Wood[] }) {
         className={`wood-carousel-viewport${dragging ? " is-dragging" : ""}`}
         role="region"
         tabIndex={animated ? 0 : undefined}
+        onScroll={(event) => {
+          const viewport = event.currentTarget;
+          const firstList = viewport.querySelector<HTMLElement>(".wood-guide-list:not(.wood-carousel-copy)");
+          if (!firstList) return;
+          const cycleWidth = firstList.offsetWidth;
+          const wrappedScrollLeft = wrapCarouselScrollPosition(viewport.scrollLeft, cycleWidth);
+          if (wrappedScrollLeft !== viewport.scrollLeft) viewport.scrollLeft = wrappedScrollLeft;
+        }}
         onPointerDown={(event) => {
           if (event.pointerType !== "mouse" || event.button !== 0) return;
           const viewport = event.currentTarget;

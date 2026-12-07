@@ -7,7 +7,7 @@ vi.mock("next/image", () => ({
     createElement("img", { alt, src, "data-fill": String(fill), sizes }),
 }));
 
-import WoodCarousel from "./wood-carousel";
+import WoodCarousel, { wrapCarouselScrollPosition } from "./wood-carousel";
 
 const woods = ["Dąb", "Orzech", "Jesion"].map((title, index) => ({
   id: String(index),
@@ -17,6 +17,12 @@ const woods = ["Dąb", "Orzech", "Jesion"].map((title, index) => ({
 }));
 
 describe("gatunki drewna", () => {
+  it("zawija przewijanie do początku cyklu w obu kierunkach", () => {
+    expect(wrapCarouselScrollPosition(1250, 600)).toBe(50);
+    expect(wrapCarouselScrollPosition(-50, 600)).toBe(550);
+    expect(wrapCarouselScrollPosition(250, 600)).toBe(250);
+  });
+
   it("pokazuje dane i zdjęcie, a przy większej liczbie umożliwia zatrzymanie ruchu", () => {
     const html = renderToStaticMarkup(createElement(WoodCarousel, { woods }));
     expect(html).toContain("Próbka drewna: Dąb");
