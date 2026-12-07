@@ -1166,10 +1166,6 @@ h2 em,
   scrollbar-width: none;
 }
 
-.wood-carousel-moving .wood-carousel-viewport {
-  touch-action: pan-y;
-}
-
 .wood-carousel-viewport::-webkit-scrollbar {
   display: none;
 }
@@ -1222,9 +1218,15 @@ h2 em,
 .wood-carousel-moving.is-paused .wood-carousel-track,
 .wood-carousel-moving:has(.wood-carousel-viewport.is-dragging)
   .wood-carousel-track,
-.wood-carousel-moving:hover .wood-carousel-track,
-.wood-carousel-moving:focus-within .wood-carousel-track {
+.wood-carousel-moving:has(.wood-carousel-viewport:active) .wood-carousel-track,
+.wood-carousel-moving:has(.wood-carousel-viewport:focus-visible) .wood-carousel-track {
   animation-play-state: paused;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .wood-carousel-moving:hover .wood-carousel-track {
+    animation-play-state: paused;
+  }
 }
 
 @keyframes wood-scroll {

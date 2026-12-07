@@ -42,11 +42,7 @@ export default function WoodCarousel({ woods }: { woods: Wood[] }) {
         role="region"
         tabIndex={animated ? 0 : undefined}
         onPointerDown={(event) => {
-          if (event.pointerType === "mouse") {
-            if (event.button !== 0) return;
-          } else if (event.pointerType !== "touch" || !animated) {
-            return;
-          }
+          if (event.pointerType !== "mouse" || event.button !== 0) return;
           const viewport = event.currentTarget;
           if (!animated && viewport.scrollWidth <= viewport.clientWidth) return;
           if (event.target instanceof Element && event.target.closest("a, button, input, select, textarea, [contenteditable='true']")) return;
